@@ -34,8 +34,8 @@ from pathlib import Path
 from esai_collection.io import read_csv
 from esai_collection.text import normalise_title
 
-MAILTO = os.environ.get("CROSSREF_MAILTO", "acqresearch2025@gmail.com")
-USER_AGENT = f"esai-benchmark-collection/0.2 (mailto:{MAILTO})"
+MAILTO = os.environ.get("CONTACT_EMAIL", "")
+USER_AGENT = "esai-benchmark-collection/0.2" + (f" (mailto:{MAILTO})" if MAILTO else "")
 
 CROSSREF_FIELDS = [
     "record_id",
@@ -95,7 +95,7 @@ def lookup(
     if doi:
         url = (
             f"https://api.crossref.org/works/{urllib.parse.quote(doi)}"
-            f"?mailto={urllib.parse.quote(MAILTO)}"
+            + (f"?mailto={urllib.parse.quote(MAILTO)}" if MAILTO else "")
         )
         payload, error = _get_json(url, timeout=timeout)
         if error:
@@ -115,7 +115,8 @@ def lookup(
     query = urllib.parse.quote(title)
     url = (
         f"https://api.crossref.org/works?query.bibliographic={query}&rows=1"
-        f"&select=DOI,title,is-referenced-by-count&mailto={urllib.parse.quote(MAILTO)}"
+        "&select=DOI,title,is-referenced-by-count"
+        + (f"&mailto={urllib.parse.quote(MAILTO)}" if MAILTO else "")
     )
     payload, error = _get_json(url, timeout=timeout)
     if error:

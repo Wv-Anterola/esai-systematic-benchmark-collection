@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -33,7 +34,7 @@ import urllib.parse  # noqa: E402
 
 from esai_collection.http import JsonHttpClient  # noqa: E402
 
-OPENALEX_MAILTO = "acqresearch2025@gmail.com"
+OPENALEX_MAILTO = os.environ.get("CONTACT_EMAIL", "")
 
 
 def openalex_citations(
@@ -45,7 +46,8 @@ def openalex_citations(
     query = urllib.parse.quote(title.strip(), safe="")
     url = (
         f"https://api.openalex.org/works?search={query}&per-page=1"
-        f"&select=id,display_name,cited_by_count&mailto={OPENALEX_MAILTO}"
+        "&select=id,display_name,cited_by_count"
+        + (f"&mailto={urllib.parse.quote(OPENALEX_MAILTO)}" if OPENALEX_MAILTO else "")
     )
     for _ in range(attempts):
         payload, error = client.get_json(url)

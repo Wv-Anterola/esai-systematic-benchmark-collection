@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import time
 import urllib.parse
 import urllib.request
@@ -33,8 +34,8 @@ from pathlib import Path
 from esai_collection.io import read_csv
 from esai_collection.text import normalise_title
 
-MAILTO = "acqresearch2025@gmail.com"
-USER_AGENT = f"esai-benchmark-collection/0.2 (mailto:{MAILTO})"
+MAILTO = os.environ.get("CONTACT_EMAIL", "")
+USER_AGENT = "esai-benchmark-collection/0.2" + (f" (mailto:{MAILTO})" if MAILTO else "")
 BULK_URL = "https://api.semanticscholar.org/graph/v1/paper/search/bulk"
 
 S2_FIELDS = [
