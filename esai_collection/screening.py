@@ -24,7 +24,7 @@ TITLE_TERMS = (
 ABSTRACT_NOUNS = r"benchmark|data\s?set|corpus|testbed|evaluation suite|leaderboard"
 INTRODUCTION_PATTERN = re.compile(
     rf"\b(?:we|this (?:paper|work))\s+"
-    rf"(?:introduce|present|release|propose|develop|build|create)"
+    rf"(?:introduce|present|release|propose|develop|build|create)s?"
     rf"\b.{{0,100}}\b(?:{ABSTRACT_NOUNS})s?\b",
     re.IGNORECASE | re.DOTALL,
 )

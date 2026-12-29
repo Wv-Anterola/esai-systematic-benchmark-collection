@@ -47,6 +47,26 @@ def test_screening_tiers_have_distinct_evidence() -> None:
     assert classify(record()) == ("", "")
 
 
+def test_medium_tier_accepts_conjugated_introduction_verbs() -> None:
+    assert (
+        classify(
+            record(
+                abstract=(
+                    "This paper introduces a new evaluation suite for safety."
+                )
+            )
+        )[0]
+        == "medium"
+    )
+    assert (
+        classify(record(abstract="This work presents a large scale corpus."))[0]
+        == "medium"
+    )
+    assert (
+        classify(record(abstract="We release a shared benchmark."))[0] == "medium"
+    )
+
+
 def test_deduplication_is_transitive() -> None:
     rows = [
         record(source_id="a", title="Shared Title", openreview_id=""),
